@@ -4,21 +4,19 @@ R code for the manuscript *Joint spatial modeling of malaria and moderate-to-sev
 
 The DHS microdata and the GPS file are not part of this repository. Download the 2022–23 Mozambique DHS from [dhsprogram.com](https://dhsprogram.com): the children's recode (`MZKR81FL.SAV`), the household recode (`MZHR81FL.SAV`), the household member recode (`MZPR81FL.SAV`), and the geographic file (`MZGE81FL.shp`). Copy `config.example.R` to `config.R` and set those paths there. `config.R` is not committed.
 
-The analysis uses R 4.4.1 and the packages loaded in `run_analysis.R` (`rio`, `haven`, `survey`, `dplyr`, `GJRM`, `sf`, `ggplot2`, `patchwork`). From this directory, run:
+The analysis uses R 4.4.1 and the packages loaded in `run_analysis.R` (`rio`, `haven`, `survey`, `dplyr`, `GJRM`, `sf`, `ggplot2`, `patchwork`).
+
+`COPULA_BIVARIATE_ANALYSIS.R` is the original analysis script.
+
+## Run
+
+From this directory:
 
 ```bash
 Rscript run_analysis.R
 ```
 
-Tables and figures are written to `output/`, which is not committed. The copula fits take several hours. Set `RUN_MAPS <- FALSE` in `config.R` to skip the maps.
-
-## Scripts
-
-`COPULA_BIVARIATE_ANALYSIS.R` is the original analysis script. It reads the survey files from local paths, builds the analysis data, fits the bivariate copula models, and writes the tables and figures.
-
-`run_analysis.R` runs the steps below in order and saves the results in `output/`.
-
-`config.example.R` lists the file paths and the options the pipeline expects. Copy it to `config.R` before running.
+`run_analysis.R` reads `config.R` and then calls the scripts below, in this order. Tables and figures are written to `output/`, which is not committed. The copula fits take several hours. Set `RUN_MAPS <- FALSE` in `config.R` to skip the maps.
 
 `R/helpers.R` holds the functions shared by the other scripts: the survey design, Kendall's tau for the Frank copula, and the table formatting.
 
